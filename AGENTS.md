@@ -18,6 +18,7 @@ Self-contained instructions for AI coding agents working in the **TroubleDB** re
 - **Read before editing**: inspect existing modules, types, tests, and invariants around the target area before making changes.
 - **Clarify ambiguities**: when requirements, public APIs, storage formats, or architectural trade-offs are unclear, ask instead of guessing.
 - **Minimal, focused diffs**: change only what is directly required for the task. Do not refactor, rename, or reformat unrelated code.
+- **Report rule violations**: if you encounter existing code that violates any principle in this file or [CODING_STANDARDS.md](./CODING_STANDARDS.md), explicitly notify the operator (user) with the file, location, and violated principle instead of ignoring it or silently refactoring unrelated code.
 - **No fabricated results**: never invent benchmarks, measurements, or claim checks/tests passed without actually running them.
 - **No unapproved dependencies**: do not add, remove, or upgrade crates in `Cargo.toml` without explicit user approval.
 
