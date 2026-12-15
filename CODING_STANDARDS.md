@@ -49,6 +49,8 @@ These standards apply to all code in **TroubleDB** (both human-written and AI-as
 
 ## Code Style, Structure & Comments
 
+- **Keep files up to 200 lines**: keep each source file at or under 200 lines of code; split larger files into smaller, focused submodules.
+- **`mod.rs` is imports and module wiring only**: `mod.rs` files must contain only module declarations (`mod` / `pub mod`) and imports/re-exports (`use` / `pub use`) — no implementation logic, types, or functions.
 - **Write self-documenting code**: prefer clear naming, small cohesive functions, and explicit types over explanatory prose.
 - **No unnecessary documentation or comments**:
   - Do not create standalone documentation files unless explicitly requested.
@@ -61,6 +63,7 @@ These standards apply to all code in **TroubleDB** (both human-written and AI-as
 
 ## Testing
 
+- **Colocate unit tests**: write unit tests (`#[cfg(test)] mod tests`) directly inside the same file where the tested function or method is defined.
 - **Deterministic tests only**: avoid flaky timing assumptions, arbitrary sleeps, or unseeded randomness.
 - **Test real behavior**: cover boundary conditions, corrupted/invalid inputs, error paths, and concurrency edge cases rather than mirroring implementation details.
 - **Regression tests**: every bug fix must include a test that fails before the fix and passes after it.
