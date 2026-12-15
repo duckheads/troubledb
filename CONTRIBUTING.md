@@ -134,6 +134,7 @@ cargo test --all-targets --all-features
 
 Additional expectations:
 
+- Follow all rules in [CODING_STANDARDS.md](./CODING_STANDARDS.md).
 - Add unit and/or integration tests covering new behavior and edge cases.
 - For bug fixes, include a regression test that fails without your fix and passes with it.
 - Keep `unsafe` code strictly justified with a `// SAFETY: ...` comment explaining the invariants upheld.
