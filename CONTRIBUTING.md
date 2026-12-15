@@ -17,7 +17,8 @@ Thank you for your interest in contributing to **TroubleDB**! This guide covers 
 
 ## Before You Start
 
-- **Small fixes** (typos, documentation, minor bug fixes, targeted tests) can go straight to a Pull Request against `dev`.
+- **Small fixes** (minor bug fixes, targeted tests) can go straight to a Pull Request against `dev`.
+- **Documentation is discouraged**: Do not add documentation files, unsolicited doc edits, or verbose comments unless explicitly requested by maintainers. Prefer clear, self-documenting code and tests.
 - **Large features, public API changes, storage format changes, or architectural shifts** must be discussed **before** writing code:
   1. Search existing Issues to avoid duplicate efforts.
   2. Open an Issue describing the problem, motivation, proposed design, trade-offs, and alternatives considered.
@@ -75,7 +76,7 @@ TroubleDB follows the **classic Git Flow** model. All day-to-day development is 
    ```bash
    git checkout -b feature/your-feature-name
    ```
-3. Implement your changes with tests and documentation updates as needed.
+3. Implement your changes along with tests.
 4. Keep your branch up to date with `dev` by rebasing before opening or finalizing a PR:
    ```bash
    git fetch origin
@@ -148,7 +149,7 @@ To help reviewers give fast, thorough feedback:
 - **Link related issues**: Reference the relevant Issue or RFC (e.g., `Closes #42`, `Refs #17`).
 - **Green CI required**: All automated checks (formatting, linting, tests, builds) must pass before review completion and merge.
 - **Respond constructively**: Address all review comments, explain reasoning when you disagree, and re-request review once updates are pushed.
-- **Keep docs in sync**: Update relevant documentation, comments, and examples in the same PR when behavior or interfaces change.
+- **No unnecessary documentation**: Avoid adding documentation files or obvious comments; keep code self-documenting and only add comments for non-obvious invariants or `// SAFETY:` justifications.
 
 ---
 
