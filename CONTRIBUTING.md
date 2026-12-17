@@ -163,7 +163,7 @@ You are welcome to use AI assistants and coding agents when contributing to Trou
 3. **No Low-Effort ("Slop") PRs**: Large, unfocused, or mechanically generated PRs that shift the review burden onto maintainers will be closed without review.
 4. **Respect Repository Rules & Licensing**: Ensure any agent you use follows the repository's conventions (including `AGENTS.md` when present) and never introduces code copied from license-incompatible sources.
 
-For full details and guidelines, see [.github/AI_POLICY.md](./.github/AI_POLICY.md).
+For full details and guidelines, see [AI_POLICY.md](./AI_POLICY.md).
 
 ---
 
