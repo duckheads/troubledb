@@ -9,7 +9,7 @@ Self-contained instructions for AI coding agents working in the **TroubleDB** re
 - **Companion references**:
   - [CODING_STANDARDS.md](./CODING_STANDARDS.md) — Rust, allocation, dispatch, safety, and testing standards.
   - [CONTRIBUTING.md](./CONTRIBUTING.md) — Git Flow, commit conventions, and PR rules.
-  - `AI_POLICY.md` (when present) — AI contribution policy.
+  - [AI_POLICY.md](./AI_POLICY.md) — AI contribution policy.
 
 ---
 
