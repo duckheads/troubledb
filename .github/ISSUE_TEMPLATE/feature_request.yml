@@ -1,5 +1,7 @@
 name: Feature or design proposal
 description: Propose a new capability or a change to TroubleDB's design.
+title: "[Feature]: "
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
