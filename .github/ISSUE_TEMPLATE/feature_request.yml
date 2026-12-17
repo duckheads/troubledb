@@ -1,0 +1,40 @@
+name: Feature or design proposal
+description: Propose a new capability or a change to TroubleDB's design.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues for related proposals. For large features or changes to the public API,
+        storage format, or architecture, agree on the design with maintainers before starting implementation.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and motivation
+      description: Describe the use case in your own words. What is difficult or impossible today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should TroubleDB behave? If the public API would change, show how a caller would use it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+      description: Which other approaches did you consider? Why does the proposed design fit TroubleDB?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: What does this proposal cover? What should stay outside its scope?
+    validations:
+      required: true

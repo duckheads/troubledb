@@ -1,0 +1,42 @@
+name: Bug report
+description: Report unexpected behavior in TroubleDB.
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the problem in your own words.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your OS, CPU architecture, `rustc --version` output, and TroubleDB version or commit hash.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Give the shortest deterministic sequence that triggers the bug, or share a minimal failing test.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen when you run the reproducer?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened? Include the relevant error, panic, or log excerpt if available.
+    validations:
+      required: true
