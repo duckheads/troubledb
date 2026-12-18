@@ -13,6 +13,14 @@ TroubleDB is a lightweight and Docker-friendly database designed to be dropped i
 
 ## Initial Scope
 
+- **SQL dialect** (PostgreSQL subset):
+  - **DDL**: `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`.
+  - **DML**: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, `HAVING`.
+- **Wire protocol**: PostgreSQL Simple Query to start
+- **Storage engine**: Page-based disk storage with heap pages, B-Tree, WAL.
+- **Replication**: Single process with multiple ports simulating replica asymmetry internally.
+- **Configuration**: Environment variables and a TOML configuration file with presets.
+
 ## Architecture
 
 ## Roadmap
