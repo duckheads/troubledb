@@ -23,6 +23,88 @@ TroubleDB is a lightweight and Docker-friendly database designed to be dropped i
 
 ## Architecture
 
+### Transport
+
+- **Multi-port listeners**: One primary port and N replica ports in a single process.
+- **PostgreSQL Wire v3 (Simple Query)**: Custom codec covering handshakes and query flow.
+- **Session state**: Per-connection active transaction.
+- **Crates**: `tokio` for async TCP management.
+
+### SQL Frontend
+
+- **Parser**: Delegated to library to parse SQL into an AST.
+- **Subset gate**: Rejects SQL constructs outside the supported subset.
+- **Analyzer**: Resolves tables, columns, and types against the `System Catalog`, producing a bound AST for the `Planner`.
+- **Crates**: `sqlparser`.
+
+### Planner
+
+- **Logical plan**: Converts the bound AST into a tree of relational operators.
+- **Rule-based rewrites**: Minimal passes such as predicate pushdown.
+- **Physical plan**: Chooses concrete execution operators based on indexes, join strategy and so on.
+
+### Query Executor
+
+- **Execution model**: [Pull-based Volcano](https://habr.com/ru/articles/461699/) executor.
+- **Expression evaluator**: Evaluates predicates, projections, and aggregates over rows.
+- **Constraints**: Enforces constraints on writes.
+- **Chaos hooks**: Invokes the `Chaos Engine` on sequential scans and index writes.
+
+### Transaction Management
+
+- **Lifecycle**: Manages `BEGIN`, `COMMIT`, `ROLLBACK`, autocommit, and transaction status tracking.
+- **MVCC**: Maintains row versions and visibility snapshots according to the active isolation level.
+- **Lock manager**: Manages row and table locks with deadlock detection.
+- **Chaos hooks**: Invokes the `Chaos Engine` for safe isolation anomalies and random atomicity errors.
+
+### Storage Engine
+
+#### System Catalog
+
+- **Metadata**: Stores definitions of tables, columns, types, indexes, and constraints.
+
+#### Heap Storage
+
+- **Slotted pages**: Fixed-size pages storing row payloads with stable `(page_id, slot_id)` addresses.
+- **Row layout**: Serializes tuples with MVCC version headers and manages free space inside pages.
+
+#### B-Tree Indexes
+
+- **Index pages**: Persistent on-disk B+Tree pages mapping keys to heap tuple addresses.
+- **Operations**: Supports lookups, inserts, deletes, and node splits/merges for primary keys and secondary indexes.
+
+#### Disk Manager
+
+- **Page I/O**: Reads, writes, and allocates fixed-size pages in database files.
+- **Crates**: `crc32fast` for checksums.
+
+#### WAL
+
+- **Append-only log**: Records mutations and commits with monotonically increasing LSNs.
+- **Crates**: `crc32fast` for checksums.
+
+### Replication
+
+- **Read-only enforcement**: Rejects write statements on replica ports with standard PostgreSQL read-only errors.
+- **LSN-gated snapshots**: Tracks an independent `applied_lsn` per replica and restricts replica reads to MVCC versions committed at or before that LSN.
+- **Asymmetry**: Advances each replica's `applied_lsn` behind the primary WAL according to its lag profile via the `Chaos Engine`.
+
+### Chaos Engine
+
+- **Indexing penalties**: Injects read delays on sequential scans and write delays scaling with the number of table indexes.
+- **Isolation noise**: Injects safe, in-memory MVCC anomalies and synthetic lock contention without corrupting persisted data.
+- **Atomicity faults**: Probabilistically fails statements or commits with standard PostgreSQL errors to expose missing transactions.
+- **Replica lag**: Controls per-replica lag for asymmetric replication.
+- **Determinism**: Uses a seed for reproducible runs and records injected faults in server logs only.
+- **Crates**: `fastrand` for deterministic randomness.
+
+### Configuration & Logging
+
+- **TOML**: Loads server, replica, and chaos settings from a TOML config file with built-in presets.
+- **Fail-fast**: Fails fast on missing or invalid required settings.
+- **Server-side logging**: Emits structured server logs for queries, errors, and injected chaos events.
+- **Crates**: `tracing`, `tracing-subscriber`.
+
 ## Roadmap
 
 ## Contributing
