@@ -107,6 +107,59 @@ TroubleDB is a lightweight and Docker-friendly database designed to be dropped i
 
 ## Roadmap
 
+### Phase 0 — Project Setup
+
+- [ ] Cargo workspace and module layout.
+- [ ] Fail-fast TOML and ENV configuration loader with built-in presets.
+- [ ] Structured server-side logging.
+- [ ] Minimal `Dockerfile` for local development.
+
+### Phase 1 — Storage Engine Foundations
+
+- [ ] `Disk Manager` with page I/O and `crc32fast` checksums.
+- [ ] `Heap Storage` with slotted pages and `(page_id, slot_id)` addressing.
+- [ ] `WAL` with LSN ordering, checksums, and startup recovery.
+- [ ] `System Catalog` for table, column, index, and constraint metadata.
+
+### Phase 2 — Transport & Core SQL
+
+- [ ] PostgreSQL Wire v3 Simple Query server over `tokio`.
+- [ ] `SQL Frontend` using `sqlparser`, subset gate, and catalog analyzer.
+- [ ] Rule-based `Planner` and pull-based Volcano `Query Executor`.
+- [ ] Basic table DDL and CRUD (`SELECT`, `WHERE`, `INSERT`, `UPDATE`, `DELETE`).
+
+### Phase 3 — Indexes, Constraints & Queries
+
+- [ ] On-disk `B-Tree Indexes` and `IndexScan` selection in `Planner`.
+- [ ] Constraint enforcement (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`).
+- [ ] `JOIN`, `GROUP BY`, aggregates, and `HAVING`.
+
+### Phase 4 — Transactions & Isolation
+
+- [ ] `BEGIN`, `COMMIT`, `ROLLBACK`, and autocommit lifecycle.
+- [ ] `MVCC` tuple versioning and snapshot visibility rules.
+- [ ] `Lock manager` with row/table locks and deadlock detection.
+- [ ] SQL isolation levels.
+
+### Phase 5 — Chaos Engine
+
+- [ ] Deterministic seeded PRNG (`fastrand`) and stealth server-side chaos logs.
+- [ ] Indexing penalties (slow `SeqScan`, write delay per table index).
+- [ ] Safe in-memory isolation noise and synthetic lock contention.
+- [ ] Probabilistic atomicity faults (mid-statement / commit errors).
+
+### Phase 6 — Replication & Asymmetry
+
+- [ ] Multi-port primary and replica listeners in a single process.
+- [ ] Read-only enforcement on replica ports.
+- [ ] Per-replica `applied_lsn` snapshots with asymmetric lag profiles.
+
+### Post-MVP
+
+- [ ] PostgreSQL Wire v3 Extended Query protocol (prepared statements for drivers and ORMs).
+- [ ] Minimal `pg_catalog` compatibility for clients and tools.
+- [ ] Buffer pool caching
+
 ## Contributing
 
 - [CODING_STANDARDS.md](./CODING_STANDARDS.md)
