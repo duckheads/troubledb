@@ -125,8 +125,6 @@ TroubleDB is a lightweight DBMS designed to be dropped into an application in pl
 - **Isolation noise**: Injects safe, in-memory MVCC anomalies and synthetic lock contention without corrupting persisted data.
 - **Atomicity faults**: Probabilistically fails statements or commits with standard PostgreSQL errors to expose missing transactions.
 - **Replica lag**: Controls per-replica lag for asymmetric replication.
-- **Determinism**: Uses a seed for reproducible runs and records injected faults in server logs only.
-- **Crates**: [`fastrand`](https://crates.io/crates/fastrand) for deterministic randomness.
 
 ### Configuration & Logging
 
@@ -175,7 +173,7 @@ TroubleDB is a lightweight DBMS designed to be dropped into an application in pl
 
 ### Phase 5 — Chaos Engine
 
-- [ ] Deterministic seeded PRNG ([`fastrand`](https://crates.io/crates/fastrand)) and stealth server-side chaos logs.
+- [ ] Stealth server-side chaos logs.
 - [ ] Indexing penalties (slow `SeqScan`, write delay per table index).
 - [ ] Safe in-memory isolation noise and synthetic lock contention.
 - [ ] Probabilistic atomicity faults (mid-statement / commit errors).
