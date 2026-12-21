@@ -40,8 +40,10 @@ TroubleDB is a lightweight DBMS designed to be dropped into an application in pl
 ## Initial Scope
 
 - **SQL dialect** (PostgreSQL subset):
-  - **DDL**: `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`.
-  - **DML**: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, `HAVING`.
+  - **DDL**: `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE`, `TRUNCATE`, `CREATE INDEX`, `DROP INDEX`.
+  - **Constraints**: `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`.
+  - **DML**: `SELECT` (`WHERE`, `JOIN`, `GROUP BY`, `HAVING`), `INSERT`, `UPDATE`, `DELETE`.
+  - **TCL**: `BEGIN`, `COMMIT`, `ROLLBACK` (statements outside an explicit transaction run in autocommit mode).
 - **Wire protocol**: PostgreSQL Simple Query to start
 - **Storage engine**: Page-based disk storage with heap pages, B-Tree, WAL.
 - **Replication**: Single process with multiple ports simulating replica asymmetry internally.
