@@ -1,118 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 25 244 301" width="244" height="301" fill="none">
-  <defs>
-    <!-- Main cylinder body clip -->
-    <clipPath id="body-clip">
-      <path d="M 56 82
-               C 53 136, 54 206, 58 268
-               C 60 294, 105 310, 160 310
-               C 216 310, 261 293, 263 267
-               C 267 205, 266 135, 263 82
-               C 261 55, 215 41, 160 41
-               C 104 41, 58 55, 56 82 Z" />
-    </clipPath>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 20 382 274" width="382" height="274" fill="none">
+  <!-- ==================== DISC 3 (BOTTOM — STEADY) ==================== -->
+  <path d="M 58 214
+           L 58 252
+           C 58 272, 95 284, 140 284
+           C 185 284, 222 272, 222 252
+           L 222 214
+           C 222 194, 185 182, 140 182
+           C 95 182, 58 194, 58 214 Z"
+        fill="#5C8FD6" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="140" cy="214" rx="82" ry="30"
+           fill="#7AB3E6" stroke="#000000" stroke-width="7.5" />
 
-    <!-- Top ellipse clip -->
-    <clipPath id="top-clip">
-      <path d="M 56 82
-               C 57 55, 104 41, 160 41
-               C 216 41, 262 55, 263 82
-               C 262 108, 216 122, 160 122
-               C 104 122, 57 108, 56 82 Z" />
-    </clipPath>
-  </defs>
-
-  <!-- Main cylinder flat cel-shaded fill -->
-  <g clip-path="url(#body-clip)">
-    <rect x="44" y="34" width="232" height="286" fill="#49B827" />
-    <path d="M 190 36
-             C 203 110, 202 214, 186 318
-             L 276 318
-             L 276 36 Z"
-          fill="#24880B" />
+  <!-- ==================== DISC 2 (MIDDLE — KNOCKED OUT TO THE LEFT) ==================== -->
+  <g transform="rotate(-3 114 178)">
+    <path d="M 32 146
+             L 32 184
+             C 32 204, 69 216, 114 216
+             C 159 216, 196 204, 196 184
+             L 196 146
+             C 196 126, 159 114, 114 114
+             C 69 114, 32 126, 32 146 Z"
+          fill="#5C8FD6" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="114" cy="146" rx="82" ry="30"
+             fill="#7AB3E6" stroke="#000000" stroke-width="7.5" />
   </g>
 
-  <!-- Top ellipse flat cel-shaded fill -->
-  <g clip-path="url(#top-clip)">
-    <rect x="48" y="36" width="224" height="92" fill="#56C532" />
-    <path d="M 184 36
-             C 198 63, 199 95, 191 128
-             L 274 128
-             L 274 36 Z"
-          fill="#2F9613" />
+  <!-- ==================== DISC 1 (TOP — TILTING RIGHT) ==================== -->
+  <g transform="translate(8, -2) rotate(7 140 120)">
+    <path d="M 58 80
+             L 58 118
+             C 58 138, 95 150, 140 150
+             C 185 150, 222 138, 222 118
+             L 222 80
+             C 222 60, 185 48, 140 48
+             C 95 48, 58 60, 58 80 Z"
+          fill="#5C8FD6" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="140" cy="80" rx="82" ry="30"
+             fill="#7AB3E6" stroke="#000000" stroke-width="7.5" />
   </g>
 
-  <!-- Classic 3-tier DB horizontal divider arcs -->
-  <path d="M 55 144
-           C 59 172, 106 185, 160 185
-           C 215 185, 261 171, 265 143"
-        stroke="#000000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- ==================== SILKY-SMOOTH RUBBER DUCK PECKING DISC 2 ==================== -->
+  <g transform="translate(9, -8) rotate(-5 290 250)">
+    <!-- Balanced upturned rubber-duck bill (wide base, slimmer tip) -->
+    <path d="M 244 154
+             C 234 166, 224 165, 214 164
+             C 207 163, 205 171, 212 178
+             C 221 185, 234 188, 247 186 Z"
+          fill="#FF7A1A" stroke="#000000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
 
-  <path d="M 56 207
-           C 60 235, 107 248, 160 248
-           C 214 248, 260 234, 264 206"
-        stroke="#000000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Duck body: smooth tangent-continuous curves -->
+    <path d="M 278 130
+             C 302 130, 314 146, 312 168
+             C 310 184, 316 196, 330 196
+             C 340 196, 347 185, 355 186
+             C 363 187, 364 198, 361 212
+             C 356 244, 335 268, 298 270
+             C 262 272, 240 254, 240 228
+             C 240 212, 249 202, 249 192
+             C 249 184, 238 176, 238 162
+             C 238 142, 255 130, 278 130 Z"
+          fill="#FFD426" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Top ellipse front rim -->
-  <path d="M 56 82
-           C 58 108, 104 122, 160 122
-           C 216 122, 261 108, 263 82"
-        stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Smooth single-stroke wing -->
+    <path d="M 318 220
+             C 296 212, 272 220, 270 233
+             C 268 245, 286 252, 308 247
+             C 316 245, 322 241, 326 236"
+          fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Outer cylinder silhouette outline -->
-  <path d="M 56 82
-           C 57 55, 104 41, 160 41
-           C 216 41, 262 55, 263 82
-           C 266 135, 267 205, 263 267
-           C 261 293, 216 310, 160 310
-           C 105 310, 60 294, 58 268
-           C 54 206, 53 136, 56 82 Z"
-        stroke="#000000" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
-
-  <!-- Spines grouped per disc ("блин"), sparse, staggered, no seam collisions -->
-  <g stroke="#000000" stroke-linecap="round">
-    <!-- === DISC 1 (Top) === -->
-    <!-- Top rim -->
-    <path d="M 85 45 Q 91 51, 96 58" stroke-width="5.2" />
-    <path d="M 138 32 Q 139 40, 140 48" stroke-width="5.4" />
-    <path d="M 194 33 Q 191 41, 189 49" stroke-width="5.2" />
-    <path d="M 245 48 Q 239 54, 233 61" stroke-width="5.4" />
-    <!-- Disc 1 top face -->
-    <path d="M 106 80 Q 112 75, 118 72" stroke-width="5" />
-    <path d="M 160 69 Q 161 75, 162 81" stroke-width="5.2" />
-    <path d="M 209 79 Q 216 75, 222 73" stroke-width="5" />
-    <path d="M 140 100 Q 147 99, 154 99" stroke-width="4.8" />
-    <!-- Disc 1 side walls (clear of seam) -->
-    <path d="M 45 117 Q 54 118, 63 118" stroke-width="5.2" />
-    <path d="M 275 119 Q 266 119, 257 120" stroke-width="5.2" />
-    <!-- Disc 1 surface -->
-    <path d="M 88 144 Q 93 150, 98 155" stroke-width="5" />
-    <path d="M 134 156 Q 141 151, 148 148" stroke-width="5" />
-    <path d="M 183 148 Q 185 155, 186 161" stroke-width="5.2" />
-    <path d="M 227 150 Q 233 145, 239 141" stroke-width="5" />
-
-    <!-- === DISC 2 (Middle) === -->
-    <!-- Disc 2 side walls (clear of seam) -->
-    <path d="M 45 182 Q 54 183, 64 183" stroke-width="5.2" />
-    <path d="M 275 185 Q 266 186, 257 187" stroke-width="5.2" />
-    <!-- Disc 2 surface -->
-    <path d="M 92 206 Q 99 202, 106 199" stroke-width="5" />
-    <path d="M 140 212 Q 144 219, 147 225" stroke-width="5.2" />
-    <path d="M 192 213 Q 199 217, 204 222" stroke-width="5" />
-    <path d="M 230 205 Q 234 211, 236 217" stroke-width="5" />
-
-    <!-- === DISC 3 (Bottom) === -->
-    <!-- Disc 3 side walls (clear of seam) -->
-    <path d="M 47 246 Q 56 246, 65 246" stroke-width="5.2" />
-    <path d="M 274 248 Q 265 247, 256 246" stroke-width="5.2" />
-    <!-- Disc 3 surface -->
-    <path d="M 95 270 Q 100 276, 104 282" stroke-width="5" />
-    <path d="M 145 279 Q 152 276, 159 274" stroke-width="5" />
-    <path d="M 194 284 Q 198 278, 202 272" stroke-width="5.2" />
-    <path d="M 230 268 Q 236 273, 241 278" stroke-width="5" />
-    <!-- Disc 3 bottom curved outer rim -->
-    <path d="M 74 282 Q 68 289, 62 296" stroke-width="5.2" />
-    <path d="M 126 301 Q 124 310, 122 318" stroke-width="5.2" />
-    <path d="M 183 302 Q 184 311, 185 319" stroke-width="5.2" />
-    <path d="M 235 294 Q 240 301, 244 309" stroke-width="5.2" />
+    <!-- Eye (clean perfect circle with larger centered-offset highlight) -->
+    <circle cx="267" cy="156" r="10.5" fill="#000000" />
+    <circle cx="265" cy="154" r="4.2" fill="#FFFFFF" />
   </g>
 </svg>

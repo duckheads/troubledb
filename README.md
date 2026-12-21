@@ -1,5 +1,5 @@
 <div align="center">
-  <img src=".github/assets/logo.svg" alt="TroubleDB Logo" width="120" />
+  <img src=".github/assets/logo.svg" alt="TroubleDB Logo" width="240" />
   <h1>TroubleDB</h1>
   <p>A lightweight PostgreSQL-dialect DBMS written in Rust, designed to cause pain for developers</p>
 
