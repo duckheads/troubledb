@@ -1,7 +1,7 @@
 <div align="center">
   <img src=".github/assets/logo.svg" alt="TroubleDB Logo" width="120" />
   <h1>TroubleDB</h1>
-  <p>A lightweight PostgreSQL-dialect database written in Rust, designed to cause pain for developers</p>
+  <p>A lightweight PostgreSQL-dialect DBMS written in Rust, designed to cause pain for developers</p>
 
 <p>
   <img src="https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white" alt="Rust" />
@@ -28,7 +28,7 @@
 
 ## Ideology
 
-TroubleDB is a lightweight and Docker-friendly database designed to be dropped into an application in place of a real PostgreSQL instance in order to surface common database mistakes during development:
+TroubleDB is a lightweight DBMS designed to be dropped into an application in place of a PostgreSQL instance to catch DBMS usage mistakes:
 
 - **Indexing trade-offs**: Intentionally slows down reads without indexes and slows down writes when indexes are present.
 - **Isolation levels**: Introduces engine-level noise that provokes isolation anomalies and conflicts without permanently corrupting user data.
